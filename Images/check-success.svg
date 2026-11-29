@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" width="160" height="160">
+  <defs>
+    <linearGradient id="checkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#15803d"/>
+    </linearGradient>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#16a34a" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+  <!-- Decorative leaves behind badge -->
+  <path d="M40 80 C 20 60, 30 30, 60 40 C 45 60, 45 70, 40 80 Z" fill="#86efac" opacity="0.6"/>
+  <path d="M120 80 C 140 60, 130 30, 100 40 C 115 60, 115 70, 120 80 Z" fill="#86efac" opacity="0.6"/>
+  <!-- Circular shield -->
+  <circle cx="80" cy="80" r="50" fill="url(#checkGrad)" filter="url(#shadow)"/>
+  <!-- White Checkmark -->
+  <path d="M60 80 L74 94 L102 64" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Sparkles -->
+  <circle cx="48" cy="48" r="3" fill="#22c55e"/>
+  <circle cx="114" cy="46" r="3.5" fill="#16a34a"/>
+  <circle cx="120" cy="110" r="2.5" fill="#4ade80"/>
+  <circle cx="42" cy="112" r="3" fill="#86efac"/>
+</svg>

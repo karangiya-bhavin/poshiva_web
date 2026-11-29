@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" width="240" height="60" fill="none">
+  <!-- Poshiva Exact Logo Emblem: Green 'P' container with inner heart and leaf -->
+  <g transform="translate(6, 4)">
+    <!-- Outer 'P' shape with rounded corners -->
+    <path d="M12 6 C 6 6, 2 10, 2 18 L 2 36 C 2 44, 8 48, 16 48 C 24 48, 28 44, 30 38 C 30 46, 38 48, 42 46 C 45 44, 46 40, 46 32 C 46 16, 36 6, 22 6 Z" fill="none" stroke="#238636" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Inner heart shape -->
+    <path d="M16 26 C 16 20, 22 17, 26 21 C 30 17, 36 20, 36 26 C 36 33, 26 40, 26 40 C 26 40, 16 33, 16 26 Z" fill="#ffffff" stroke="#238636" stroke-width="3" stroke-linejoin="round"/>
+    <!-- Bottom right leaf curving into heart -->
+    <path d="M26 40 C 32 38, 38 34, 40 28 C 36 34, 30 37, 26 40 Z" fill="#238636"/>
+    <path d="M28 38 Q 34 32 38 29" stroke="#ffffff" stroke-width="1.2" fill="none"/>
+  </g>
+  <!-- Wordmark 'Poshiva' matching user font -->
+  <text x="68" y="38" font-family="'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif" font-size="30" font-weight="800" fill="#238636" letter-spacing="-0.5">Poshiva</text>
+</svg>

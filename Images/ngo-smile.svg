@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 50" width="160" height="50">
+  <rect width="160" height="50" rx="8" fill="#ffffff"/>
+  <circle cx="25" cy="25" r="14" fill="#65a30d"/>
+  <path d="M19 23 Q 25 31 31 23" stroke="#ffffff" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="21" cy="20" r="1.5" fill="#ffffff"/>
+  <circle cx="29" cy="20" r="1.5" fill="#ffffff"/>
+  <text x="46" y="24" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="900" fill="#4d7c0f">SMILE</text>
+  <text x="46" y="36" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" font-weight="700" fill="#65a30d">FOUNDATION</text>
+</svg>
