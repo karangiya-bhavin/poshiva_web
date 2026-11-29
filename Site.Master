@@ -1,0 +1,1485 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.Master.cs" Inherits="SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> | POSHIVA - Food Rescue & Share Network</title>
+    
+    <!-- Professional Google Fonts: Plus Jakarta Sans (Headings) & Inter (UI/Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Global Professional Design System & Tokens -->
+    <style type="text/css">
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --primary-darker: #047857;
+            --primary-deep: #064e3b;
+            --primary-light: #34d399;
+            --primary-subtle: #d1fae5;
+            --primary-bg: #ecfdf5;
+            
+            --slate-900: #0f172a;
+            --slate-800: #1e293b;
+            --slate-700: #334155;
+            --slate-600: #475569;
+            --slate-500: #64748b;
+            --slate-400: #94a3b8;
+            --slate-300: #cbd5e1;
+            --slate-200: #e2e8f0;
+            --slate-100: #f1f5f9;
+            --slate-50:  #f8fafc;
+            
+            --white: #ffffff;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --info: #0ea5e9;
+
+            --font-heading: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+            --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 12px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+            --shadow-lg: 0 10px 25px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+            --shadow-xl: 0 20px 35px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+            --shadow-primary: 0 8px 20px -4px rgba(16, 185, 129, 0.35);
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
+            --radius-pill: 9999px;
+            
+            --transition-smooth: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: #f8fafc;
+            color: var(--slate-800);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        body.modal-open {
+            overflow: hidden;
+        }
+
+        ::selection {
+            background: var(--primary-subtle);
+            color: var(--primary-deep);
+        }
+
+        .visually-hidden:where(:not(:focus-within, :active)) {
+            position: absolute !important;
+            clip-path: inset(50%) !important;
+            overflow: hidden !important;
+            width: 1px !important;
+            height: 1px !important;
+            margin: -1px !important;
+            padding: 0 !important;
+            border: 0 !important;
+            white-space: nowrap !important;
+        }
+
+        .skip-link:focus-visible {
+            position: fixed;
+            top: 12px;
+            left: 16px;
+            z-index: 10050;
+            background: var(--primary-deep);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: var(--radius-pill);
+            font-weight: 700;
+            font-size: 13.5px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+            outline: 2.5px solid var(--primary-dark);
+            outline-offset: 2px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            color: var(--slate-900);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition-smooth);
+        }
+
+        button, input, select, textarea {
+            font-family: inherit;
+        }
+
+        /* Global Form & Interactive Polish */
+        input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):focus,
+        select:focus,
+        textarea:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+        }
+
+        /* Enterprise SaaS Header */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+            transition: var(--transition-smooth);
+            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.03);
+        }
+
+        .site-header.scrolled {
+            box-shadow: 0 8px 24px -4px rgba(15, 23, 42, 0.08);
+            background: rgba(255, 255, 255, 0.98);
+            border-bottom-color: #cbd5e1;
+        }
+
+        .header-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 0 28px;
+            height: 68px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        /* Logo Brand */
+        .brand-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            flex-shrink: 0;
+            transition: var(--transition-smooth);
+        }
+
+        .brand-logo:hover {
+            opacity: 0.92;
+        }
+
+        .brand-logo img {
+            height: 38px;
+            width: auto;
+            max-width: 155px;
+            object-fit: contain;
+            display: block;
+        }
+
+        /* Nav Wrapper & Links - Clean SaaS Spacing, NO Wrap */
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            flex: 1 1 auto;
+            justify-content: center;
+            min-width: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            flex-wrap: nowrap;
+        }
+
+        .nav-links li {
+            display: inline-flex;
+            align-items: center;
+            flex-shrink: 0;
+        }
+
+        .nav-links a {
+            display: inline-flex;
+            align-items: center;
+            white-space: nowrap !important;
+            font-family: var(--font-heading);
+            font-size: 13.5px;
+            font-weight: 500;
+            color: #475569;
+            padding: 7px 11px;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: all 0.15s ease;
+            letter-spacing: -0.01em;
+        }
+
+        .nav-links a:hover {
+            color: #047857;
+            background: #f0fdf4;
+        }
+
+        .nav-links a.active {
+            color: #047857 !important;
+            background: #ecfdf5 !important;
+            font-weight: 600 !important;
+        }
+
+        /* Header Actions - Right Section */
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+
+        .btn-header-cta {
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff !important;
+            font-family: var(--font-heading);
+            font-weight: 600;
+            font-size: 13px;
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            box-shadow: 0 2px 8px rgba(16, 185, 129, 0.28);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            white-space: nowrap !important;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-header-cta:hover {
+            background: linear-gradient(135deg, #34d399 0%, #047857 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+        }
+
+        .btn-header-outline {
+            padding: 7px 14px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--slate-700);
+            background: #ffffff;
+            border: 1px solid var(--slate-200);
+            border-radius: var(--radius-pill);
+            transition: var(--transition-smooth);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            white-space: nowrap !important;
+        }
+
+        .btn-header-outline:hover {
+            border-color: #10b981;
+            color: #047857;
+            background: #f0fdf4;
+        }
+
+        .btn-header-admin {
+            padding: 7px 12px;
+            font-size: 12.5px;
+            font-weight: 600;
+            color: #475569;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            text-decoration: none;
+            white-space: nowrap !important;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-header-admin:hover {
+            border-color: #94a3b8;
+            color: #0f172a;
+            background: #f1f5f9;
+        }
+
+        .btn-header-primary-pill {
+            background: #0f172a;
+            color: #ffffff !important;
+            font-size: 13px;
+            font-weight: 600;
+            padding: 8px 16px;
+            border-radius: var(--radius-pill);
+            text-decoration: none;
+            white-space: nowrap !important;
+            transition: var(--transition-smooth);
+        }
+
+        .btn-header-primary-pill:hover {
+            background: #1e293b;
+            transform: translateY(-1px);
+        }
+
+        /* User Menu when Logged In */
+        .header-user-menu {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .user-menu-trigger {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 4px 12px 4px 4px;
+            background: var(--white);
+            border: 1.5px solid var(--primary-subtle);
+            border-radius: var(--radius-pill);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .user-menu-trigger:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .user-trigger-avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .user-trigger-info {
+            text-align: left;
+            line-height: 1.15;
+        }
+
+        .user-trigger-name {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--slate-900);
+        }
+
+        .user-trigger-role {
+            font-size: 10.5px;
+            color: var(--primary-dark);
+            font-weight: 600;
+        }
+
+        .user-dropdown-panel {
+            position: absolute;
+            top: 48px;
+            right: 0;
+            width: 210px;
+            background: var(--white);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--slate-200);
+            box-shadow: var(--shadow-xl);
+            padding: 8px;
+            display: none;
+            flex-direction: column;
+            gap: 2px;
+            z-index: 1001;
+            animation: fadeInDown 0.2s ease;
+        }
+
+        .user-dropdown-panel.show {
+            display: flex;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .user-dropdown-item {
+            padding: 9px 12px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--slate-700);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition-smooth);
+        }
+
+        .user-dropdown-item i {
+            width: 18px;
+            color: var(--slate-400);
+        }
+
+        .user-dropdown-item:hover {
+            background: var(--primary-bg);
+            color: var(--primary-darker);
+        }
+
+        .user-dropdown-item:hover i {
+            color: var(--primary-dark);
+        }
+
+        .user-dropdown-divider {
+            height: 1px;
+            background: var(--slate-100);
+            margin: 4px 0;
+        }
+
+        .mobile-hamburger {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--slate-700);
+            cursor: pointer;
+            padding: 8px;
+        }
+
+        /* Main Content Container */
+        main {
+            flex: 1 0 auto;
+        }
+
+        /* Master Footer */
+        .site-footer {
+            background: #0f172a;
+            color: #94a3b8;
+            position: relative;
+            margin-top: 60px;
+            border-top: 1px solid #1e293b;
+            overflow: hidden;
+        }
+
+        .footer-landscape-tint {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 220px;
+            background-image: url('Images/green-landscape-footer.jpg');
+            background-size: cover;
+            background-position: center bottom;
+            opacity: 0.12;
+            pointer-events: none;
+        }
+
+        .footer-trust-strip {
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+            padding: 16px 20px;
+        }
+
+        .footer-trust-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .trust-seal-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: #e2e8f0;
+        }
+
+        .trust-seal-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            background: rgba(16, 185, 129, 0.15);
+            color: #34d399;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .trust-seal-item h5 {
+            color: #ffffff;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 2px;
+        }
+
+        .trust-seal-item p {
+            font-size: 11.5px;
+            color: #94a3b8;
+        }
+
+        .footer-main-container {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 60px 24px 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr 1.3fr;
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-brand-logo {
+            filter: brightness(0) invert(1);
+            height: 40px;
+            margin-bottom: 16px;
+        }
+
+        .footer-brand-desc {
+            font-size: 13.5px;
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 24px;
+            max-width: 320px;
+        }
+
+        .footer-social-row {
+            display: flex;
+            gap: 10px;
+        }
+
+        .f-social-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: #1e293b;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            transition: var(--transition-smooth);
+            border: 1px solid #334155;
+        }
+
+        .f-social-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .footer-col h4 {
+            color: #ffffff;
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            letter-spacing: 0.2px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            margin-bottom: 11px;
+        }
+
+        .footer-col ul li a {
+            font-size: 13.5px;
+            color: #94a3b8;
+            transition: var(--transition-smooth);
+        }
+
+        .footer-col ul li a:hover {
+            color: #34d399;
+            padding-left: 3px;
+        }
+
+        .f-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            font-size: 13px;
+            color: #94a3b8;
+            margin-bottom: 12px;
+        }
+
+        .f-contact-item i {
+            color: #34d399;
+            margin-top: 3px;
+            font-size: 14px;
+        }
+
+        .footer-bottom-row {
+            border-top: 1px solid #1e293b;
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: #64748b;
+            position: relative;
+            z-index: 2;
+        }
+
+        .footer-bottom-row a {
+            color: #94a3b8;
+        }
+
+        .footer-bottom-row a:hover {
+            color: #34d399;
+        }
+
+        /* Modern Enterprise Toast Notification Container */
+        #toastContainer {
+            position: fixed;
+            top: 84px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            pointer-events: none;
+        }
+
+        .toast-card {
+            pointer-events: auto;
+            width: 340px;
+            background: #ffffff;
+            border-radius: var(--radius-md);
+            padding: 14px 18px;
+            box-shadow: var(--shadow-xl);
+            border-left: 4px solid var(--primary);
+            border-top: 1px solid var(--slate-100);
+            border-right: 1px solid var(--slate-100);
+            border-bottom: 1px solid var(--slate-100);
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            animation: slideInRight 0.3s ease;
+            transition: var(--transition-smooth);
+        }
+
+        @keyframes slideInRight {
+            from { transform: translateX(110%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        .toast-icon {
+            font-size: 18px;
+            color: var(--primary);
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        .toast-body {
+            flex: 1;
+        }
+
+        .toast-title {
+            font-size: 13.5px;
+            font-weight: 700;
+            color: var(--slate-900);
+            margin-bottom: 2px;
+        }
+
+        .toast-msg {
+            font-size: 12.5px;
+            color: var(--slate-600);
+            line-height: 1.4;
+        }
+
+        .toast-close {
+            color: var(--slate-400);
+            cursor: pointer;
+            font-size: 12px;
+            padding: 2px;
+        }
+
+        .toast-close:hover {
+            color: var(--slate-700);
+        }
+
+        /* Native Modal Dialog & Top-Layer Polish */
+        dialog.native-modal-dialog {
+            margin: auto;
+            padding: 0;
+            border: none;
+            border-radius: var(--radius-xl);
+            background: transparent;
+            max-width: 520px;
+            width: calc(100% - 32px);
+            overflow: visible;
+        }
+
+        dialog.native-modal-dialog:modal {
+            overscroll-behavior: contain;
+        }
+
+        dialog.native-modal-dialog::backdrop {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(5px);
+            overflow: hidden;
+            overscroll-behavior: contain;
+        }
+
+        /* Subtle Scroll-Reveal Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        /* Global Modal Dialog Backdrop (for legacy overlays) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            z-index: 9998;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-content-card {
+            background: var(--white);
+            border-radius: var(--radius-xl);
+            max-width: 520px;
+            width: 100%;
+            padding: 32px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalScale 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalScale {
+            from { transform: scale(0.92); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-close-x {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--slate-100);
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            color: var(--slate-600);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+        }
+
+        .modal-close-x:hover {
+            background: var(--slate-200);
+            color: var(--slate-900);
+        }
+
+        /* ASP.NET Validators Common Clean Styling */
+        .text-danger {
+            color: #dc2626 !important;
+            font-size: 12px;
+            font-weight: 500;
+            display: block;
+            margin-top: 4px;
+        }
+
+        /* Responsive & Mobile Drawer */
+        .mobile-drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(15, 23, 42, 0.55);
+            backdrop-filter: blur(4px);
+            z-index: 10001;
+            display: none;
+        }
+
+        .mobile-drawer-overlay.open {
+            display: block;
+        }
+
+        .mobile-drawer-panel {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 320px;
+            max-width: 85vw;
+            height: 100%;
+            background: #ffffff;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+            padding: 24px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            animation: drawerSlide 0.22s ease-out;
+        }
+
+        @keyframes drawerSlide {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        .mobile-drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 16px;
+        }
+
+        .mobile-drawer-close {
+            background: #f1f5f9;
+            border: none;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            font-size: 20px;
+            cursor: pointer;
+            color: #64748b;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .mobile-drawer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .mobile-drawer-links a {
+            padding: 10px 14px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #334155;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: all 0.15s;
+        }
+
+        .mobile-drawer-links a:hover {
+            background: #f0fdf4;
+            color: #047857;
+        }
+
+        .mobile-drawer-links a i {
+            width: 18px;
+            color: #10b981;
+        }
+
+        @media (max-width: 1180px) {
+            .nav-wrapper { display: none !important; }
+            .mobile-hamburger { display: block !important; }
+        }
+
+        @media (max-width: 992px) {
+            .footer-trust-container { grid-template-columns: 1fr 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 600px) {
+            .footer-trust-container { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-bottom-row { flex-direction: column; gap: 12px; text-align: center; }
+        }
+    </style>
+
+    <!-- Per-Page Specific CSS Placeholder -->
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+    <form id="form1" runat="server">
+        <!-- Toast Notification Hub -->
+        <div id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+        <!-- Master Enterprise SaaS Header (No Top Bar) -->
+        <header class="site-header" id="masterHeader">
+            <div class="header-container">
+                <!-- Unified Brand Logo -->
+                <a href="Default.aspx" class="brand-logo" title="POSHIVA - Food Rescue Network">
+                    <img src="Images/logo.svg" alt="POSHIVA Logo" />
+                </a>
+
+                <!-- Centered Navigation Links -->
+                <nav class="nav-wrapper" aria-label="Primary">
+                    <ul class="nav-links" id="mainNav">
+                        <% if (!IsLoggedIn) { %>
+                            <!-- Before Login Links -->
+                            <li><a href="Default.aspx" id="nav-home">Home</a></li>
+                            <li><a href="Explore.aspx" id="nav-explore">Explore</a></li>
+                            <li><a href="HowItWorks.aspx" id="nav-howitworks">How It Works</a></li>
+                            <li><a href="NGOs.aspx" id="nav-ngos">NGO Directory</a></li>
+                            <li><a href="Volunteer.aspx" id="nav-volunteer">Volunteer</a></li>
+                            <li><a href="Impact.aspx" id="nav-impact">Our Impact</a></li>
+                            <li><a href="About.aspx" id="nav-about">About Us</a></li>
+                            <li><a href="Contact.aspx" id="nav-contact">Contact Us</a></li>
+                        <% } else { %>
+                            <% if (IsAdmin) { %>
+                                <li><a href="Admin.aspx" id="nav-admin">Verification Approvals</a></li>
+                            <% } else if (IsRestaurant) { %>
+                                <li><a href="Dashboard.aspx" id="nav-dashboard">My Donations</a></li>
+                                <li><a href="DonateFood.aspx" id="nav-donate"><%= IsRestaurantVerified ? "Donate Food" : "FSSAI Verification" %></a></li>
+                            <% } else if (IsOrganization) { %>
+                                <li><a href="Explore.aspx" id="nav-explore">Find Food</a></li>
+                                <li><a href="RegisterNGO.aspx" id="nav-ngo-onboarding">Organization Profile</a></li>
+                            <% } else if (IsVolunteer) { %>
+                                <li><a href="Dashboard.aspx" id="nav-dashboard">Dashboard</a></li>
+                                <li><a href="Deliveries.aspx" id="nav-deliveries">Rescue Deliveries</a></li>
+                                <li><a href="Volunteer.aspx" id="nav-volunteer">Volunteer Hub</a></li>
+                            <% } %>
+                        <% } %>
+                    </ul>
+                </nav>
+
+                <!-- Header Actions -->
+                <div class="header-actions">
+                    <% if (!IsLoggedIn) { %>
+                        <!-- Before Login: ONLY Login and Register (All other buttons removed) -->
+                        <a href="Login.aspx" class="btn-header-outline" id="nav-login">Login</a>
+                        <a href="Register.aspx" class="btn-header-primary-pill" id="nav-register">Register</a>
+                    <% } else { %>
+                        <!-- After Login: User menu trigger / Profile & Sign Out (All other buttons removed) -->
+                        <div class="header-user-menu">
+                            <div class="user-menu-trigger" onclick="toggleUserDropdown(event)">
+                                <img src="Images/user-avatar.jpg" alt="User Avatar" class="user-trigger-avatar" />
+                                <div class="user-trigger-info">
+                                    <div class="user-trigger-name"><%: CurrentUserName %></div>
+                                    <div class="user-trigger-role"><%: IsRestaurant ? "Restaurant" : (IsOrganization ? "Organization" : CurrentUserRole) %> Account</div>
+                                </div>
+                                <i class="fa-solid fa-chevron-down" style="font-size:10px; color:#94a3b8; margin-left:4px;"></i>
+                            </div>
+
+                            <div class="user-dropdown-panel" id="userMenuDropdown">
+                                <% if (IsAdmin) { %>
+                                    <a href="Admin.aspx" class="user-dropdown-item"><i class="fa-solid fa-shield-halved"></i> Verification Approvals</a>
+                                <% } else if (IsRestaurant) { %>
+                                    <a href="Dashboard.aspx" class="user-dropdown-item"><i class="fa-solid fa-gauge-high"></i> My Donations</a>
+                                    <a href="DonateFood.aspx" class="user-dropdown-item"><i class="fa-solid fa-utensils"></i><%= IsRestaurantVerified ? " Donate Food" : " FSSAI Verification" %></a>
+                                <% } else if (IsOrganization) { %>
+                                    <a href="Explore.aspx" class="user-dropdown-item"><i class="fa-solid fa-magnifying-glass"></i> Find Food</a>
+                                    <a href="RegisterNGO.aspx" class="user-dropdown-item"><i class="fa-solid fa-building-ngo"></i> Organization Profile</a>
+                                <% } else if (IsVolunteer) { %>
+                                    <a href="Dashboard.aspx" class="user-dropdown-item"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+                                    <a href="Deliveries.aspx" class="user-dropdown-item"><i class="fa-solid fa-truck-fast"></i> Rescue Deliveries</a>
+                                    <a href="Volunteer.aspx" class="user-dropdown-item"><i class="fa-solid fa-people-carry-box"></i> Volunteer Hub</a>
+                                <% } %>
+                                <% if (!IsAdmin) { %>
+                                    <a href="Profile.aspx" class="user-dropdown-item"><i class="fa-regular fa-user"></i> My Profile</a>
+                                <% } %>
+                                <div class="user-dropdown-divider"></div>
+                                <a href="Logout.aspx" class="user-dropdown-item" style="color:#ef4444;"><i class="fa-solid fa-arrow-right-from-bracket" style="color:#ef4444;"></i> Sign Out</a>
+                            </div>
+                        </div>
+                    <% } %>
+
+                    <!-- Mobile Menu Hamburger -->
+                    <button type="button" class="mobile-hamburger" onclick="openMobileNav()" aria-label="Toggle Navigation">
+                        <i class="fa-solid fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Responsive Mobile Drawer Navigation Menu -->
+        <div id="mobileDrawerNav" class="mobile-drawer-overlay" role="dialog" aria-modal="true" aria-label="Mobile Navigation" onclick="closeMobileNav(event)">
+            <div class="mobile-drawer-panel" onclick="event.stopPropagation()">
+                <div class="mobile-drawer-header">
+                    <img src="Images/logo.svg" alt="POSHIVA Logo" style="height:32px;" />
+                    <button type="button" class="mobile-drawer-close" aria-label="Close navigation menu" onclick="closeMobileNav()">&times;</button>
+                </div>
+                <div class="mobile-drawer-links">
+                    <% if (!IsLoggedIn) { %>
+                        <a href="Default.aspx"><i class="fa-solid fa-house"></i> Home</a>
+                        <a href="Explore.aspx"><i class="fa-solid fa-magnifying-glass"></i> Explore</a>
+                        <a href="HowItWorks.aspx"><i class="fa-solid fa-circle-info"></i> How It Works</a>
+                        <a href="NGOs.aspx"><i class="fa-solid fa-building-ngo"></i> NGO Directory</a>
+                        <a href="Volunteer.aspx"><i class="fa-solid fa-people-carry-box"></i> Volunteer</a>
+                        <a href="Impact.aspx"><i class="fa-solid fa-chart-line"></i> Our Impact</a>
+                        <a href="About.aspx"><i class="fa-solid fa-users"></i> About Us</a>
+                        <a href="Contact.aspx"><i class="fa-solid fa-envelope"></i> Contact Us</a>
+                        <hr style="border:none; border-top:1px solid #e2e8f0; margin:12px 0;" />
+                        <a href="Login.aspx"><i class="fa-solid fa-arrow-right-to-bracket"></i> Login</a>
+                        <a href="Register.aspx"><i class="fa-solid fa-user-plus"></i> Register</a>
+                    <% } else { %>
+                        <% if (IsAdmin) { %>
+                            <a href="Admin.aspx"><i class="fa-solid fa-shield-halved"></i> Verification Approvals</a>
+                        <% } else if (IsRestaurant) { %>
+                            <a href="Dashboard.aspx"><i class="fa-solid fa-gauge-high"></i> My Donations</a>
+                            <a href="DonateFood.aspx"><i class="fa-solid fa-utensils"></i> <%= IsRestaurantVerified ? "Donate Food" : "FSSAI Verification" %></a>
+                        <% } else if (IsOrganization) { %>
+                            <a href="Explore.aspx"><i class="fa-solid fa-magnifying-glass"></i> Find Food</a>
+                            <a href="RegisterNGO.aspx"><i class="fa-solid fa-building-ngo"></i> Organization Profile</a>
+                        <% } else if (IsVolunteer) { %>
+                            <a href="Dashboard.aspx"><i class="fa-solid fa-gauge-high"></i> Dashboard</a>
+                            <a href="Deliveries.aspx"><i class="fa-solid fa-truck-fast"></i> Rescue Deliveries</a>
+                            <a href="Volunteer.aspx"><i class="fa-solid fa-people-carry-box"></i> Volunteer Hub</a>
+                        <% } %>
+                        <% if (!IsAdmin) { %>
+                            <hr style="border:none; border-top:1px solid #e2e8f0; margin:12px 0;" />
+                            <a href="Profile.aspx"><i class="fa-regular fa-user"></i> My Profile</a>
+                        <% } %>
+                        <a href="Logout.aspx" style="color:#ef4444;"><i class="fa-solid fa-arrow-right-from-bracket" style="color:#ef4444;"></i> Sign Out</a>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Placeholder for each page -->
+        <main id="main-content" tabindex="-1">
+            <asp:ContentPlaceHolder ID="MainContent" runat="server">
+            </asp:ContentPlaceHolder>
+        </main>
+
+        <!-- Quick Donate Native Modal Dialog -->
+        <dialog class="native-modal-dialog" id="quickDonateModal" closedby="any" aria-labelledby="quickDonateTitle">
+            <div class="modal-content-card">
+                <button type="button" class="modal-close-x" aria-label="Close Quick Food Donation dialog" onclick="closeDonateModal()">&times;</button>
+                <div style="display:flex; align-items:center; gap:12px; margin-bottom:16px;">
+                    <div style="width:44px; height:44px; border-radius:12px; background:#ecfdf5; color:#10b981; display:flex; align-items:center; justify-content:center; font-size:20px;">
+                        <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <h1 id="quickDonateTitle" style="font-size:20px; color:#064e3b; margin:0;">Quick Food Donation</h1>
+                        <p style="font-size:12.5px; color:#64748b;">Connect surplus meals directly with verified nearby NGOs</p>
+                    </div>
+                </div>
+
+                <div style="display:flex; flex-direction:column; gap:14px;">
+                    <div>
+                        <label for="modalFoodCategory" style="font-size:13px; font-weight:600; color:#334155; display:block; margin-bottom:4px;">Food Category *</label>
+                        <select id="modalFoodCategory" autofocus style="width:100%; padding:10px 14px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:13.5px; outline:none;">
+                            <option value="cooked">Cooked Hot Meals (Catering / Restaurant / Home)</option>
+                            <option value="fruits">Fresh Fruits & Vegetables</option>
+                            <option value="grocery">Packaged Grains & Groceries</option>
+                            <option value="bakery">Bakery & Bread Products</option>
+                        </select>
+                    </div>
+
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
+                        <div>
+                            <label for="modalServings" style="font-size:13px; font-weight:600; color:#334155; display:block; margin-bottom:4px;">Est. Servings *</label>
+                            <input type="number" id="modalServings" min="1" placeholder="e.g. 50" style="width:100%; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:13.5px; outline:none;" />
+                        </div>
+                        <div>
+                            <label for="modalTime" style="font-size:13px; font-weight:600; color:#334155; display:block; margin-bottom:4px;">Cooked / Pack Time</label>
+                            <input type="text" id="modalTime" placeholder="e.g. 2 hours ago" style="width:100%; padding:10px 12px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:13.5px; outline:none;" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="modalAddress" style="font-size:13px; font-weight:600; color:#334155; display:block; margin-bottom:4px;">Pickup Address & City *</label>
+                        <input type="text" id="modalAddress" placeholder="e.g. Banquet Hall, CG Road, Ahmedabad" style="width:100%; padding:10px 14px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:13.5px; outline:none;" />
+                    </div>
+
+                    <div>
+                        <label for="modalPhone" style="font-size:13px; font-weight:600; color:#334155; display:block; margin-bottom:4px;">Contact Number *</label>
+                        <input type="tel" id="modalPhone" placeholder="10-digit mobile number" style="width:100%; padding:10px 14px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:13.5px; outline:none;" />
+                    </div>
+
+                    <button type="button" class="btn-header-cta" style="width:100%; padding:12px; justify-content:center; margin-top:8px;" onclick="submitModalDonation()">
+                        <i class="fa-solid fa-circle-check"></i> Continue to Full Donation Form &rarr;
+                    </button>
+                    <p style="font-size:11.5px; color:#94a3b8; text-align:center;">
+                        <i class="fa-solid fa-shield-halved" style="color:#10b981;"></i> All donations are quality verified per FSSAI safety norms.
+                    </p>
+                </div>
+            </div>
+        </dialog>
+
+        <!-- Master Footer -->
+        <footer class="site-footer">
+            <!-- Trust Strip -->
+            <div class="footer-trust-strip">
+                <div class="footer-trust-container">
+                    <div class="trust-seal-item">
+                        <div class="trust-seal-icon"><i class="fa-solid fa-stamp"></i></div>
+                        <div>
+                            <h5>100% Tax Deductible</h5>
+                            <p>Exempt under Section 80G/12A</p>
+                        </div>
+                    </div>
+                    <div class="trust-seal-item">
+                        <div class="trust-seal-icon"><i class="fa-solid fa-shield-heart"></i></div>
+                        <div>
+                            <h5>Verified Non-Profits</h5>
+                            <p>Rigorous on-ground compliance</p>
+                        </div>
+                    </div>
+                    <div class="trust-seal-item">
+                        <div class="trust-seal-icon"><i class="fa-solid fa-temperature-arrow-down"></i></div>
+                        <div>
+                            <h5>FSSAI Hygiene Standard</h5>
+                            <p>Temperature & fresh packaging</p>
+                        </div>
+                    </div>
+                    <div class="trust-seal-item">
+                        <div class="trust-seal-icon"><i class="fa-solid fa-leaf"></i></div>
+                        <div>
+                            <h5>Zero Waste Mission</h5>
+                            <p>Over 1,250 tons food preserved</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-landscape-tint"></div>
+
+            <div class="footer-main-container">
+                <div class="footer-grid">
+                    <div class="footer-col-brand">
+                        <img src="Images/logo.svg" alt="Poshiva" class="footer-brand-logo" />
+                        <p class="footer-brand-desc">
+                            India's premier digital food rescue initiative bridging generous catering businesses, hotels, donors, and verified NGOs to wipe out hunger with dignity.
+                        </p>
+                        <div class="footer-social-row">
+                            <a href="https://www.linkedin.com" target="_blank" rel="noopener" class="f-social-btn" title="LinkedIn" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+                            <a href="https://x.com" target="_blank" rel="noopener" class="f-social-btn" title="X (Twitter)" aria-label="X (Twitter)"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></a>
+                            <a href="https://www.instagram.com" target="_blank" rel="noopener" class="f-social-btn" title="Instagram" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="https://www.facebook.com" target="_blank" rel="noopener" class="f-social-btn" title="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+                            <a href="https://www.youtube.com" target="_blank" rel="noopener" class="f-social-btn" title="YouTube"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Platform</h4>
+                        <ul>
+                            <li><a href="Default.aspx">Home</a></li>
+                            <li><a href="Explore.aspx">Explore Surplus Food</a></li>
+                            <li><a href="NGOs.aspx">NGO Partner Directory</a></li>
+                            <li><a href="Volunteer.aspx">Volunteer Network</a></li>
+                            <li><a href="Impact.aspx">Impact & Metrics</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Organization</h4>
+                        <ul>
+                            <li><a href="About.aspx">About Our Mission</a></li>
+                            <li><a href="HowItWorks.aspx">How Rescue Works</a></li>
+                            <li><a href="About.aspx#leadership">Leadership & Team</a></li>
+                            <li><a href="NGOs.aspx">Partner Verification</a></li>
+                            <li><a href="Contact.aspx">Media Inquiries</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Support & Trust</h4>
+                        <ul>
+                            <li><a href="Contact.aspx#faq">Help Center & FAQ</a></li>
+                            <li><a href="HowItWorks.aspx">Safety Guidelines</a></li>
+                            <li><a href="DonateFood.aspx">Food Handling SOPs</a></li>
+                            <li><a href="Certificate.aspx">80G Tax Certificates</a></li>
+                            <li><a href="Contact.aspx">Terms & Privacy</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-col">
+                        <h4>Headquarters</h4>
+                        <div class="f-contact-item">
+                            <i class="fa-solid fa-location-dot"></i>
+                            <div>POSHIVA Foundation, Ashram Road, Ahmedabad, Gujarat, India - 380001</div>
+                        </div>
+                        <div class="f-contact-item">
+                            <i class="fa-regular fa-envelope"></i>
+                            <div>support@poshiva.org</div>
+                        </div>
+                        <div class="f-contact-item">
+                            <i class="fa-solid fa-phone"></i>
+                            <div>+91 89765 43210 / 1800-POSHIVA</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-bottom-row">
+                    <div>&copy; 2026 POSHIVA Foundation. All Rights Reserved. Reg. Section 8 Not-For-Profit.</div>
+                    <div style="display:flex; gap:16px; flex-wrap:wrap;">
+                        <a href="Certificate.aspx">80G Tax Exemption</a>
+                        <a href="HowItWorks.aspx">FSSAI Compliance</a>
+                        <a href="Contact.aspx">CSR Partnerships</a>
+                        <a href="Volunteer.aspx">Volunteer Network</a>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </form>
+
+    <!-- Global Client-Side Scripts (Toast & Navigation) -->
+    <script type="text/javascript">
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            var header = document.getElementById('masterHeader');
+            if (window.scrollY > 20) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Active link detector
+        (function() {
+            var path = window.location.pathname.toLowerCase();
+            var map = {
+                'dashboard': 'nav-dashboard',
+                'donatefood': 'nav-donate',
+                'notifications': 'nav-notif',
+                'admin': 'nav-admin',
+                'explore': 'nav-explore',
+                'fooddetails': 'nav-explore',
+                'howitworks': 'nav-howitworks',
+                'registerngo': 'nav-ngos',
+                'ngos': 'nav-ngos',
+                'volunteer': 'nav-volunteer',
+                'deliveries': 'nav-dashboard',
+                'impact': 'nav-impact',
+                'about': 'nav-about',
+                'contact': 'nav-contact',
+                'login': 'nav-login',
+                'register': 'nav-register',
+                'default': 'nav-home'
+            };
+            for (var k in map) {
+                if (path.indexOf(k) !== -1) {
+                    var el = document.getElementById(map[k]);
+                    if (el) el.classList.add('active');
+                    return;
+                }
+            }
+            if (path.endsWith('/') || path.endsWith('poshivaweb')) {
+                var home = document.getElementById('nav-home');
+                if (home) home.classList.add('active');
+            }
+        })();
+
+        // Enterprise Toast Notification
+        window.showToast = function(title, msg, type) {
+            type = type || 'success';
+            var container = document.getElementById('toastContainer');
+            var card = document.createElement('div');
+            card.className = 'toast-card';
+            
+            var iconClass = 'fa-solid fa-circle-check';
+            var borderCol = '#10b981';
+            if (type === 'error') { iconClass = 'fa-solid fa-circle-xmark'; borderCol = '#ef4444'; }
+            if (type === 'info') { iconClass = 'fa-solid fa-circle-info'; borderCol = '#0ea5e9'; }
+            if (type === 'warning') { iconClass = 'fa-solid fa-triangle-exclamation'; borderCol = '#f59e0b'; }
+            card.style.borderLeftColor = borderCol;
+
+            var iconEl = document.createElement('i');
+            iconEl.className = iconClass + ' toast-icon';
+            iconEl.style.color = borderCol;
+
+            var bodyEl = document.createElement('div');
+            bodyEl.className = 'toast-body';
+            var titleEl = document.createElement('div');
+            titleEl.className = 'toast-title';
+            titleEl.textContent = title;
+            var msgEl = document.createElement('div');
+            msgEl.className = 'toast-msg';
+            msgEl.textContent = msg;
+            bodyEl.appendChild(titleEl);
+            bodyEl.appendChild(msgEl);
+
+            var closeEl = document.createElement('span');
+            closeEl.className = 'toast-close';
+            closeEl.innerHTML = '&times;';
+            closeEl.onclick = function() { card.remove(); };
+
+            card.appendChild(iconEl);
+            card.appendChild(bodyEl);
+            card.appendChild(closeEl);
+
+            container.appendChild(card);
+            setTimeout(function() {
+                card.style.opacity = '0';
+                card.style.transform = 'translateX(100%)';
+                setTimeout(function() { card.remove(); }, 300);
+            }, 4000);
+        };
+
+        // User dropdown
+        function toggleUserDropdown(e) {
+            e.stopPropagation();
+            var d = document.getElementById('userMenuDropdown');
+            if (d) d.classList.toggle('show');
+        }
+
+        document.addEventListener('click', function() {
+            var d = document.getElementById('userMenuDropdown');
+            if (d && d.classList.contains('show')) d.classList.remove('show');
+        });
+
+        var lastFocusedEl = null;
+
+        // Quick Donate Modal (Native <dialog>)
+        function openDonateModal() {
+            var modal = document.getElementById('quickDonateModal');
+            if (modal && typeof modal.showModal === 'function') {
+                modal.showModal();
+            }
+        }
+
+        function closeDonateModal() {
+            var modal = document.getElementById('quickDonateModal');
+            if (modal && modal.open && typeof modal.close === 'function') {
+                modal.close();
+            }
+        }
+
+        // Progressive-enhancement fallback for <dialog closedby="any">
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+            (function() {
+                var outside = function(e, dialog) {
+                    var r = dialog.getBoundingClientRect();
+                    return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+                };
+                document.querySelectorAll('dialog[closedby="any"]').forEach(function(dialog) {
+                    var pressedOutside = false;
+                    dialog.addEventListener('pointerdown', function(e) { pressedOutside = outside(e, dialog); });
+                    dialog.addEventListener('pointerup', function(e) { if (pressedOutside && outside(e, dialog)) dialog.close(); });
+                });
+            })();
+        }
+
+        function submitModalDonation() {
+            var cat = document.getElementById('modalFoodCategory').value;
+            var servings = document.getElementById('modalServings').value.trim();
+            var addr = document.getElementById('modalAddress').value.trim();
+            var phone = document.getElementById('modalPhone').value.trim();
+
+            if (!servings || !addr || !phone) {
+                showToast('Incomplete Details', 'Please fill in food servings, address, and mobile number.', 'warning');
+                return;
+            }
+
+            closeDonateModal();
+            var qs = 'cat=' + encodeURIComponent(cat) +
+                     '&servings=' + encodeURIComponent(servings) +
+                     '&addr=' + encodeURIComponent(addr) +
+                     '&phone=' + encodeURIComponent(phone);
+            window.location.href = 'DonateFood.aspx?' + qs;
+        }
+
+        // Scroll-reveal observer for .reveal elements
+        (function() {
+            var reveals = document.querySelectorAll('.reveal');
+            if (!reveals.length) return;
+            if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                reveals.forEach(function(el) { el.classList.add('is-visible'); });
+                return;
+            }
+            var io = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        io.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12 });
+            reveals.forEach(function(el) { io.observe(el); });
+        })();
+
+        // Mobile Drawer Nav
+        function openMobileNav() {
+            lastFocusedEl = document.activeElement;
+            var drawer = document.getElementById('mobileDrawerNav');
+            if (drawer) {
+                drawer.classList.add('open');
+                document.body.classList.add('modal-open');
+                var closeBtn = drawer.querySelector('.mobile-drawer-close');
+                if (closeBtn) closeBtn.focus();
+            }
+        }
+
+        function closeMobileNav() {
+            var drawer = document.getElementById('mobileDrawerNav');
+            if (drawer) {
+                drawer.classList.remove('open');
+                document.body.classList.remove('modal-open');
+                if (lastFocusedEl && typeof lastFocusedEl.focus === 'function') lastFocusedEl.focus();
+            }
+        }
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                var modal = document.getElementById('quickDonateModal');
+                if (modal && modal.classList.contains('open')) {
+                    closeDonateModal();
+                }
+                var drawer = document.getElementById('mobileDrawerNav');
+                if (drawer && drawer.classList.contains('open')) {
+                    closeMobileNav();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
